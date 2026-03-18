@@ -1,0 +1,16 @@
+# X Mover 配置文件
+# 所有字段均为可选，未配置的字段使用内置默认值
+
+relay:
+  # 本地 relay 服务地址（优先尝试连接）
+  local_url: "ws://127.0.0.1:5005"
+  # 远程 relay 服务地址（本地不可用时回退）
+  remote_url: "wss://moobc.cn/xmover"
+
+server:
+  # 本地 Web UI 服务端口
+  port: 8765
+
+# 安装模式: disposable（一次性，退出自动清理）或 permanent（持久化）
+# 留空则默认 disposable
+mode: ""

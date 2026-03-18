@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Mover - 万能互传</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fff8e6'/%3E%3Cellipse cx='16' cy='4' rx='1.5' ry='3' fill='%238c6432'/%3E%3Cellipse cx='19' cy='3' rx='3' ry='2' fill='%2364c850' transform='rotate(30 19 3)'/%3E%3Cellipse cx='20' cy='3.5' rx='2' ry='1.2' fill='%233ca032' transform='rotate(30 20 3.5)'/%3E%3Ccircle cx='16' cy='17' r='11' fill='%23b45a0a'/%3E%3Ccircle cx='16' cy='17' r='10' fill='%23ffa028'/%3E%3Cpath d='M8 14 Q12 8 20 12' fill='%23ffd264' stroke='none'/%3E%3Ccircle cx='12' cy='16' r='2' fill='%23ff7850' opacity='0.4'/%3E%3Ccircle cx='20' cy='16' r='2' fill='%23ff7850' opacity='0.4'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#fff8e6"/><ellipse cx="16" cy="4" rx="1.5" ry="3" fill="#8c6432"/><ellipse cx="19" cy="3" rx="3" ry="2" fill="#64c850" transform="rotate(30 19 3)"/><ellipse cx="20" cy="3.5" rx="2" ry="1.2" fill="#3ca032" transform="rotate(30 20 3.5)"/><circle cx="16" cy="17" r="11" fill="#b45a0a"/><circle cx="16" cy="17" r="10" fill="#ffa028"/><path d="M8 14 Q12 8 20 12" fill="#ffd264" stroke="none"/><circle cx="12" cy="16" r="2" fill="#ff7850" opacity="0.4"/><circle cx="20" cy="16" r="2" fill="#ff7850" opacity="0.4"/></svg>
+                <span class="logo-text">X Mover</span>
+            </div>
+            <div id="connection-status" class="status disconnected">
+                <span class="status-dot"></span>
+                <span id="status-text">未连接</span>
+            </div>
+        </header>
+
+        <div id="qr-section" class="card">
+            <div id="qr-display" class="qr-display">
+                <p class="qr-placeholder">正在生成二维码...</p>
+            </div>
+            <p class="hint">手机扫描二维码，即可互传文件</p>
+        </div>
+
+        <div id="transfer-section" class="card hidden">
+            <div class="send-area">
+                <div class="drop-zone" id="drop-zone"
+                     ondrop="handleDrop(event)"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)">
+                    <span class="drop-icon">+</span>
+                    <p>拖拽或点击选择文件</p>
+                    <input type="file" id="file-input" multiple onchange="handleFileSelect(event)">
+                </div>
+
+                <div id="file-list" class="file-list hidden">
+                    <ul id="file-items"></ul>
+                    <div class="file-actions">
+                        <button class="btn btn-primary" onclick="sendFiles()">发送</button>
+                        <button class="btn btn-ghost" onclick="clearFiles()">清空</button>
+                    </div>
+                </div>
+
+                <div class="text-send">
+                    <textarea id="text-input" placeholder="输入文本..." rows="1"></textarea>
+                    <button class="btn btn-primary btn-icon" onclick="sendText()">➤</button>
+                </div>
+            </div>
+
+            <div id="progress-section" class="progress-section hidden">
+                <div id="progress-list"></div>
+                <button id="history-toggle" class="btn btn-ghost btn-sm hidden" onclick="toggleHistory()">查看历史记录</button>
+            </div>
+
+            <div id="received-section" class="received-section hidden">
+                <h3>已接收</h3>
+                <div id="received-items"></div>
+                <button id="received-history-toggle" class="btn btn-ghost btn-sm hidden" onclick="toggleReceivedHistory()">查看历史记录</button>
+            </div>
+
+            <button class="btn btn-ghost btn-disconnect" onclick="closeSession()">断开连接</button>
+        </div>
+    </div>
+
+    <script src="lib/qrcode.min.js"></script>
+    <script src="lib/jsQR.js"></script>
+    <script src="ui.js"></script>
+    <script src="receive.js"></script>
+    <script src="transfer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
